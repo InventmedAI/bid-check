@@ -1,14 +1,15 @@
 {% extends "base.html" %}
-{% block title %}Проверка{% endblock %}
-{% block service_title %}Проверка позиций{% endblock %}
+{% block title %}Проверка заявки{% endblock %}
+{% block service_title %}Проверка заявки{% endblock %}
 {% block content %}
 <section class="panel">
-  <h1>Проверка позиций</h1>
-  <p class="muted">Введите запрос или загрузите текстовый файл. Результат появится в таблице.</p>
+  <h1>Проверка заявки</h1>
+  <p class="muted">Введите номер извещения ЕИС или текст позиций. Результат появится в таблице.</p>
+  {% if notice_title %}<p>Извещение: {{ notice_title }}</p>{% endif %}
   <form method="post" action="/run" enctype="multipart/form-data">
     {% csrf_token %}
     <label>Запрос
-      <input type="text" name="query" value="{{ query }}" placeholder="Шприц одноразовый 5 мл">
+      <input type="text" name="query" value="{{ query }}" placeholder="0373100032025000150">
     </label>
     <label>Файл
       <input type="file" name="file">

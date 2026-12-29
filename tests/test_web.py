@@ -22,3 +22,12 @@ class WebTests(TestCase):
         response = self.client.post("/run", {"query": "Шприц одноразовый 5 мл"})
         self.assertContains(response, "Шприц 5 мл")
         self.assertContains(response, "проверено")
+
+    def test_notice_positions(self):
+        response = self.client.post("/run", {"query": "0373100032025000150"})
+        self.assertContains(response, "Поставка медицинских изделий")
+        self.assertContains(response, "Шприц 5 мл")
+
+    def test_missing_notice(self):
+        response = self.client.post("/run", {"query": "000"})
+        self.assertContains(response, "Не найдено")

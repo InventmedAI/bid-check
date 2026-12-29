@@ -47,8 +47,25 @@ def run(request):
             {"rows": [], "state": "empty", "query": "", "message": "Введите запрос или загрузите файл"},
         )
     med = InventMed.from_env()
+    notice_title = ""
     try:
-        payload = med.selection.search(query_text=query)
+        if query.isdigit():
+            notice = med.eis.notice(query)
+            notice_title = notice.get("title") or query
+            positions = notice.get("positions") or []
+            payload = {
+                "request_id": query,
+                "candidates": [
+                    {
+                        "name": item.get("name") or "",
+                        "stable_id": item.get("ktru") or "",
+                        "status": "review",
+                    }
+                    for item in positions
+                ],
+            }
+        else:
+            payload = med.selection.search(query_text=query)
     except InventMedError as exc:
         return render(
             request,
@@ -65,6 +82,7 @@ def run(request):
             "rows": rows,
             "state": state,
             "query": query,
+            "notice_title": notice_title,
             "request_id": payload.get("request_id") or "",
             "demo": med.fixture_mode,
         },
