@@ -31,3 +31,9 @@ class WebTests(TestCase):
     def test_missing_notice(self):
         response = self.client.post("/run", {"query": "000"})
         self.assertContains(response, "Не найдено")
+
+    def test_export_after_empty_input(self):
+        self.client.post("/run", {"query": "Шприц 5 мл"})
+        self.assertIn("Шприц 5 мл", self.client.get("/export").content.decode())
+        self.client.post("/run", {"query": ""})
+        self.assertEqual(self.client.get("/export").content.decode().splitlines(), ["name,stable_id,status"])
